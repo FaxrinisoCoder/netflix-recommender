@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Netflix</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #141414;
+            color: white;
+        }
+
+        header {
+            background: black;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: red;
+        }
+
+        .container {
+            padding: 20px 30px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        select, button {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            background: red;
+            color: white;
+            cursor: pointer;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+            transition: 0.3s;
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            background: linear-gradient(to top, black, transparent);
+            width: 100%;
+            padding: 10px;
+        }
+
+        .title {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .year {
+            font-size: 12px;
+            color: #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>NETFLIX</h1>
+    <p>Recommendation System</p>
+</header>
+
+<div class="container">
+
+    <form method="POST" class="search-box">
+        <select name="movie">
+            {% for movie in movies['title'] %}
+            <option value="{{movie}}">{{movie}}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Recommend</button>
+    </form>
+
+    {% if recs is not none %}
+    <h2>🔥 Recommended Movies</h2>
+
+   <div class="grid">
+    {% for movie in recs %}
+    <div class="card">
+        <img src="{{movie.poster}}">
+        <div class="overlay">
+            <div class="title">{{movie.title}}</div>
+            <div class="year">{{movie.year}}</div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
