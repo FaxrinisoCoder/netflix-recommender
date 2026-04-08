@@ -1,139 +1,596 @@
 <!DOCTYPE html>
-<html>
+<html lang="uz">
 <head>
-    <title>Mini Netflix</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Film Tavsiya Tizimi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --bg-main: #0b1020;
+            --bg-soft: #121a2b;
+            --panel: rgba(19, 27, 46, 0.92);
+            --panel-2: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.09);
+            --text: #f8fafc;
+            --muted: #cbd5e1;
+            --muted-2: #94a3b8;
+            --primary: #e11d48;
+            --primary-2: #fb7185;
+            --accent: #2563eb;
+            --shadow: 0 18px 50px rgba(0, 0, 0, 0.32);
+            --radius-xl: 28px;
+            --radius-lg: 22px;
+            --radius-md: 16px;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            background: #141414;
-            color: white;
-        }
-
-        header {
-            background: black;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        header h1 {
-            color: red;
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(225, 29, 72, 0.16), transparent 26%),
+                radial-gradient(circle at top right, rgba(37, 99, 235, 0.16), transparent 30%),
+                linear-gradient(180deg, #070b16 0%, #0b1020 48%, #0a0f1d 100%);
+            color: var(--text);
+            min-height: 100vh;
         }
 
         .container {
-            padding: 20px 30px;
+            width: min(1200px, calc(100% - 32px));
+            margin: 0 auto;
         }
 
-        .search-box {
+        .hero {
+            padding: 24px 0 40px;
+        }
+
+        .nav {
+            margin-bottom: 24px;
+        }
+
+        .brand {
             display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
+            align-items: center;
+            gap: 14px;
         }
 
-        select, button {
-            padding: 10px;
-            border-radius: 5px;
-            border: none;
+        .brand-badge {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 20px;
+            box-shadow: 0 12px 28px rgba(225, 29, 72, 0.35);
+            flex-shrink: 0;
+        }
+
+        .brand h1 {
+            font-size: clamp(24px, 4vw, 34px);
+            line-height: 1;
+            letter-spacing: -0.03em;
+            margin-bottom: 4px;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .hero-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            border-radius: 32px;
+            padding: 34px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-box::before {
+            content: "";
+            position: absolute;
+            right: -80px;
+            bottom: -80px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.18), transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-text h2 {
+            font-size: clamp(30px, 5vw, 56px);
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            margin-bottom: 14px;
+            max-width: 750px;
+        }
+
+        .hero-text h2 span {
+            color: #fb7185;
+        }
+
+        .hero-text p {
+            color: var(--muted);
+            font-size: clamp(15px, 2vw, 18px);
+            line-height: 1.8;
+            max-width: 760px;
+            margin-bottom: 24px;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .stat {
+            min-width: 140px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 14px 16px;
+            border-radius: 18px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .search-section {
+            margin-top: 28px;
+            margin-bottom: 34px;
+        }
+
+        .search-panel {
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 28px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .search-header {
+            margin-bottom: 18px;
+        }
+
+        .search-header h3 {
+            font-size: clamp(22px, 3vw, 30px);
+            margin-bottom: 6px;
+        }
+
+        .search-header p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 210px;
+            gap: 14px;
+        }
+
+        .select-wrap {
+            position: relative;
+        }
+
+        select {
+            width: 100%;
+            appearance: none;
+            border: 1px solid rgba(255,255,255,.14);
+            background: rgba(15, 23, 42, 0.95);
+            color: white;
+            padding: 16px 18px;
+            border-radius: 18px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: rgba(255,255,255,.32);
+            box-shadow: 0 0 0 4px rgba(255,255,255,.05);
+        }
+
+        .select-wrap::after {
+            content: "⌄";
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #cbd5e1;
+            font-size: 18px;
         }
 
         button {
-            background: red;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-2));
             color: white;
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
+            transition: transform .2s ease, box-shadow .2s ease;
+            box-shadow: 0 16px 34px rgba(225, 29, 72, 0.30);
+            padding: 16px 18px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .results-header {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 14px 0 18px;
+        }
+
+        .results-header h2 {
+            font-size: clamp(24px, 3vw, 34px);
+            margin-bottom: 6px;
+        }
+
+        .results-header p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .empty-state {
+            margin-top: 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px dashed rgba(255,255,255,0.14);
+            border-radius: 24px;
+            padding: 36px 20px;
+            text-align: center;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            max-width: 620px;
+            margin: 0 auto;
+            line-height: 1.8;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
         }
 
         .card {
-            position: relative;
+            background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 24px;
             overflow: hidden;
-            border-radius: 10px;
-            cursor: pointer;
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+            box-shadow: 0 16px 34px rgba(0,0,0,0.20);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
         }
 
-        .card img {
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255,255,255,.18);
+            box-shadow: 0 24px 45px rgba(0,0,0,0.28);
+        }
+
+        .poster-wrap {
+            position: relative;
+            background: #0f172a;
+            padding: 14px;
+        }
+
+        .poster-frame {
             width: 100%;
-            height: 270px;
-            object-fit: cover;
+            height: 360px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #0b1220;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .card:hover img {
-            transform: scale(1.1);
-            transition: 0.3s;
+        .poster-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            background: #0b1220;
         }
 
-        .overlay {
+        .badge {
             position: absolute;
-            bottom: 0;
-            background: linear-gradient(to top, black, transparent);
-            width: 100%;
-            padding: 10px;
-        }
-
-        .title {
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .year {
+            top: 24px;
+            left: 24px;
+            background: rgba(225, 29, 72, 0.95);
+            color: white;
+            border-radius: 999px;
+            padding: 7px 10px;
             font-size: 12px;
-            color: #ccc;
+            font-weight: 700;
+            letter-spacing: .02em;
         }
+
+        .content {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .movie-title {
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            min-height: 52px;
+        }
+
+        .movie-meta {
+            color: #fda4af;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .overview {
+            color: #dbe4f0;
+            font-size: 14px;
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .footer {
+            padding: 26px 0 40px;
+            color: #94a3b8;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1100px) {
+            .grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 820px) {
+            .container {
+                width: min(100% - 20px, 1200px);
+            }
+
+            .hero {
+                padding-top: 16px;
+                padding-bottom: 28px;
+            }
+
+            .hero-box {
+                padding: 24px;
+                border-radius: 24px;
+            }
+
+            .search-panel {
+                padding: 18px;
+                border-radius: 22px;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .results-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+
+            .poster-frame {
+                height: 320px;
+            }
+
+            .movie-title {
+                font-size: 16px;
+                min-height: auto;
+            }
+
+            .overview {
+                font-size: 13px;
+            }
+        }
+
+@media (max-width: 520px) {
+    .brand {
+        align-items: flex-start;
+    }
+
+    .brand h1 {
+        font-size: 24px;
+    }
+
+    .brand p {
+        font-size: 13px;
+    }
+
+    .hero-text h2 {
+        font-size: 34px;
+    }
+
+    .hero-text p {
+        font-size: 14px;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .poster-frame {
+        height: 420px;
+    }
+
+    .search-header h3 {
+        font-size: 22px;
+    }
+
+    .movie-title {
+        font-size: 18px;
+    }
+
+    .overview {
+        -webkit-line-clamp: 5;
+    }
+
+    .badge {
+        left: 54px;
+    }
+}
     </style>
 </head>
-
 <body>
+    <section class="hero">
+        <div class="container">
+            <div class="nav">
+                <div class="brand">
+                    <div class="brand-badge">N</div>
+                    <div>
+                        <h1>Film Tavsiya Tizimi</h1>
+                        <p>O‘xshash filmlarni tez va qulay toping</p>
+                    </div>
+                </div>
+            </div>
 
-<header>
-    <h1>NETFLIX</h1>
-    <p>Recommendation System</p>
-</header>
+            <div class="hero-box">
+                <div class="hero-text">
+                    <h2>Keyingi <span>sevimli filmingizni</span> toping</h2>
+                    <p>
+                        Quyidagi ro‘yxatdan istalgan filmni tanlang va tizim sizga
+                        unga o‘xshash filmlarni tavsiya qiladi. Har bir tavsiyada
+                        film rasmi, chiqarilgan yili va qisqacha ma’lumot ko‘rinadi.
+                    </p>
 
-<div class="container">
+                    <div class="stats">
+                        <div class="stat">
+                            <strong>2000+</strong>
+                            <span>Film ma’lumotlari</span>
+                        </div>
+                        <div class="stat">
+                            <strong>TMDB</strong>
+                            <span>Jonli posterlar</span>
+                        </div>
+                        <div class="stat">
+                            <strong>Tez</strong>
+                            <span>Janr bo‘yicha tavsiya</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <form method="POST" class="search-box">
-        <select name="movie">
-            {% for movie in movies['title'] %}
-            <option value="{{movie}}">{{movie}}</option>
-            {% endfor %}
-        </select>
+            <div class="search-section">
+                <div class="search-panel">
+                    <div class="search-header">
+                        <h3>Film tanlang</h3>
+                        <p>Biror filmni tanlang va unga o‘xshash tavsiyalarni oling.</p>
+                    </div>
 
-        <button type="submit">Recommend</button>
-    </form>
+                    <form method="POST" class="search-form">
+                        <div class="select-wrap">
+                            <select name="movie" required>
+                                <option value="" disabled {% if not selected_movie %}selected{% endif %}>Filmni tanlang</option>
+                                {% for movie in movies %}
+                                <option value="{{ movie }}" {% if selected_movie == movie %}selected{% endif %}>
+                                    {{ movie }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
 
-    {% if recs is not none %}
-    <h2>🔥 Recommended Movies</h2>
+                        <button type="submit">Tavsiya berish</button>
+                    </form>
+                </div>
+            </div>
 
-   <div class="grid">
-    {% for movie in recs %}
-    <div class="card">
-        <img src="{{movie.poster}}">
-        <div class="overlay">
-            <div class="title">{{movie.title}}</div>
-            <div class="year">{{movie.year}}</div>
+            {% if recs %}
+            <div class="results-header">
+                <div>
+                    <h2>Siz uchun tavsiyalar</h2>
+                    <p>Tanlangan film: <strong>{{ selected_movie }}</strong></p>
+                </div>
+                <p>{{ recs|length }} ta film topildi</p>
+            </div>
+
+            <div class="grid">
+                {% for movie in recs %}
+                <div class="card">
+                    <div class="poster-wrap">
+                        <div class="poster-frame">
+                            <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+                        </div>
+                        <div class="badge">{{ movie.year }}</div>
+                    </div>
+                    <div class="content">
+                        <div class="movie-title">{{ movie.title }}</div>
+                        <div class="movie-meta">Tavsiya etilgan film</div>
+                        <div class="overview">{{ movie.overview }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <h3>Hozircha tavsiya yo‘q</h3>
+                <p>
+                    Yuqoridagi ro‘yxatdan film tanlang va
+                    <strong>“Tavsiya berish”</strong> tugmasini bosing.
+                    Tavsiya qilingan filmlar shu yerda chiqadi.
+                </p>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="footer">
+            Flask, Pandas, Scikit-learn va TMDB API asosida ishlab chiqilgan
         </div>
     </div>
-    {% endfor %}
-</div>
-    {% endif %}
-
-</div>
-
 </body>
 </html>
